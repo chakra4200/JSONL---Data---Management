@@ -3,11 +3,10 @@ import os
 
 class Books:
     def __init__(self):
-
         self.books = []
-
-        if os.path.exists("bb.jsonL"):
-            with open("bb.jsonL","r") as file:
+        if os.path.exists("library.jsonL"):
+            
+            with open("library.jsonL","r") as file:
                 for line in file:
                     self.books.append(json.loads(line))
 
@@ -27,14 +26,14 @@ class Books:
         
         self.books.append(book)
             
-        with open("bb.jsonL","a") as file:
+        with open("library.jsonL","a") as file:
             file.write(json.dumps(book) +"\n")
 
     def viewBooks(self): 
         if not self.books:
             print("There is no book ")
         try:
-          with open("bb.jsonL","r")  as file:
+          with open("library.jsonL","r")  as file:
            for line in file:
                print(json.loads(line))
 
@@ -68,7 +67,7 @@ class Books:
                 book["NAME OF THE AUTHOR"] = input("Enter the name : ")
                 book["AUTHOR DOB"] = input("Enter Author DOB : ")
 
-                with open("bb.jsonL","w") as file:
+                with open("library.jsonL","w") as file:
 
                     for book in self.books:
                         file.write(json.dumps(book) +"\n")
@@ -82,7 +81,7 @@ class Books:
 
                  del self.books[index]
 
-            with open("bb.jsonL","w") as file:
+            with open("library.jsonL","w") as file:
 
                     for book in self.books:
                         file.write(json.dumps(book) +"\n")
@@ -101,7 +100,6 @@ def main():
         print("5. Delete Book ")
         print("6. Exit ")
         
-
         choice:int = int(input("Enter your choice: "))
 
         match(choice):
